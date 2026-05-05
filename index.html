@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reserva de Salas · Cabana Burger</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-header: #54A045;
+      --green:        #0A6B2C;
+      --cream:        #F6F0E1;
+      --black:        #0A0A0A;
+      --orange:       #FF5028;
+      --radius:       6px;
+    }
+
+    html, body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--black);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body { display: flex; flex-direction: column; min-height: 100vh; }
+
+    header {
+      background: var(--green-header);
+      color: var(--cream);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .header-location {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--cream);
+      opacity: 0.9;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    .header-badge {
+      border: 1.5px solid var(--cream);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cream);
+      white-space: nowrap;
+    }
+
+    .header-logo {
+      height: 34px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .hero {
+      background: var(--cream);
+      padding: 36px 24px 28px;
+      border-bottom: 2px solid var(--black);
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font: 900 clamp(40px, 8vw, 80px)/0.9 'Inter', sans-serif;
+      text-transform: uppercase;
+      color: var(--black);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title em { font-style: normal; color: var(--green); }
+
+    .hero-sub {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--black);
+      opacity: 0.45;
+      letter-spacing: 0.01em;
+    }
+
+    main {
+      flex: 1;
+      background: var(--cream);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .salas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      flex: 1;
+    }
+
+    .sala-col { display: flex; flex-direction: column; }
+
+    .sala-card-header {
+      background: var(--green);
+      color: var(--cream);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    .sala-num {
+      font: 900 28px/1 'Inter', sans-serif;
+      letter-spacing: -0.03em;
+      color: var(--cream);
+      opacity: 0.35;
+      flex-shrink: 0;
+    }
+
+    .sala-name {
+      font-size: 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--cream);
+      line-height: 1.2;
+    }
+
+    .sala-desc {
+      font-size: 11px;
+      color: var(--cream);
+      opacity: 0.6;
+      margin-top: 2px;
+    }
+
+    .iframe-wrap {
+      flex: 1;
+      border: 2px solid var(--green);
+      border-top: none;
+      border-radius: 0 0 var(--radius) var(--radius);
+      overflow: hidden;
+      background: #fff;
+      min-height: 520px;
+      position: relative;
+    }
+
+    .iframe-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 28px;
+      text-align: center;
+      background: var(--cream);
+    }
+
+    .ph-icon {
+      width: 48px; height: 48px;
+      border-radius: 4px;
+      background: var(--green);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ph-icon svg { color: var(--cream); }
+
+    .ph-text { font-size: 13px; color: var(--black); opacity: 0.5; line-height: 1.7; }
+    .ph-text a { color: var(--green); font-weight: 700; text-decoration: none; opacity: 1; }
+    .ph-text a:hover { text-decoration: underline; }
+
+    .iframe-wrap iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 520px;
+      border: none;
+      display: block;
+    }
+
+    .notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border: 1.5px solid rgba(10,10,10,0.2);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      font-size: 12px;
+      color: var(--black);
+      opacity: 0.5;
+      line-height: 1.6;
+    }
+    .notice svg { flex-shrink: 0; margin-top: 1px; }
+    .notice strong { font-weight: 700; }
+
+    footer {
+      background: var(--orange);
+      color: var(--cream);
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo {
+      font-family: 'Cooper Black', Georgia, serif;
+      font-size: 26px;
+      color: var(--cream);
+      line-height: 1;
+    }
+
+    .footer-date {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: 0.75;
+    }
+
+    @media (max-width: 900px) {
+      .salas-grid { grid-template-columns: 1fr; gap: 24px; }
+      .iframe-wrap { min-height: 600px; }
+      .iframe-wrap iframe { min-height: 600px; }
+    }
+
+    @media (max-width: 480px) {
+      header { padding: 12px 16px; flex-wrap: wrap; gap: 8px; }
+      .header-badge { display: none; }
+      .header-logo { height: 28px; }
+      .hero { padding: 28px 16px 20px; }
+      main { padding: 16px; gap: 14px; }
+      footer { padding: 18px 16px; }
+      .sala-card-header { padding: 12px 14px; }
+      .sala-num { font-size: 22px; }
+      .iframe-wrap { min-height: 500px; }
+      .iframe-wrap iframe { min-height: 500px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="header-location">Casa Cabana</span>
+  <span class="header-badge">Reserva de Salas</span>
+  <img class="header-logo" src="data:image/png;base64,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" alt="Cabana Burger" />
+</header>
+
+<div class="hero">
+  <div class="hero-eyebrow">Agendamento · Sessões de 30 min</div>
+  <h1 class="hero-title">ESCOLHA<br>SUA <em>SALA</em></h1>
+  <div class="hero-sub">Veja a disponibilidade e agende direto abaixo</div>
+</div>
+
+<main>
+  <div class="salas-grid">
+
+    <div class="sala-col">
+      <div class="sala-card-header">
+        <div class="sala-num">01</div>
+        <div>
+          <div class="sala-name">Sala 1 – New York</div>
+          <div class="sala-desc">Capacidade: 15 pessoas</div>
+          
+        </div>
+      </div>
+      <div class="iframe-wrap">
+        <div class="iframe-placeholder" id="ph1">
+          <div class="ph-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <p class="ph-text">Carregando Sala 1 – New York...<br><a href="https://calendly.com/agendamento-cabana-sala01/30min" target="_blank">Abrir no Calendly →</a></p>
+        </div>
+        <iframe src="https://calendly.com/agendamento-cabana-sala01/30min?hide_gdpr_banner=1&hide_landing_page_details=1&primary_color=0A6B2C" title="Sala 1 - New York" onload="document.getElementById('ph1').style.display='none'"></iframe>
+      </div>
+    </div>
+
+    <div class="sala-col">
+      <div class="sala-card-header">
+        <div class="sala-num">02</div>
+        <div>
+          <div class="sala-name">Sala 2 – PCQ</div>
+          <div class="sala-desc">Capacidade: 5 pessoas</div>
+          
+        </div>
+      </div>
+      <div class="iframe-wrap">
+        <div class="iframe-placeholder" id="ph2">
+          <div class="ph-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <p class="ph-text">Carregando Sala 2 – PCQ...<br><a href="https://calendly.com/agendamento-cabana-sala02/30min" target="_blank">Abrir no Calendly →</a></p>
+        </div>
+        <iframe src="https://calendly.com/agendamento-cabana-sala02/30min?hide_gdpr_banner=1&hide_landing_page_details=1&primary_color=0A6B2C" title="Sala 2 - PCQ" onload="document.getElementById('ph2').style.display='none'"></iframe>
+      </div>
+    </div>
+
+    <div class="sala-col">
+      <div class="sala-card-header">
+        <div class="sala-num">03</div>
+        <div>
+          <div class="sala-name">Sala 3 – Oklahoma</div>
+          <div class="sala-desc">Capacidade: 5 pessoas</div>
+          
+        </div>
+      </div>
+      <div class="iframe-wrap">
+        <div class="iframe-placeholder" id="ph3">
+          <div class="ph-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <p class="ph-text">Carregando Sala 3 – Oklahoma...<br><a href="https://calendly.com/agendamento-cabana-sala03/30min" target="_blank">Abrir no Calendly →</a></p>
+        </div>
+        <iframe src="https://calendly.com/agendamento-cabana-sala03/30min?hide_gdpr_banner=1&hide_landing_page_details=1&primary_color=0A6B2C" title="Sala 3 - Oklahoma" onload="document.getElementById('ph3').style.display='none'"></iframe>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="notice">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <span>Se o calendário aparecer em branco, o Calendly pode estar bloqueando o carregamento externo. <strong>Clique no link dentro de cada sala</strong> para agendar direto.</span>
+  </div>
+</main>
+
+<footer>
+  <span class="footer-logo">Cabana<sup>®</sup></span>
+  <span class="footer-date" id="footer-date">—</span>
+</footer>
+
+<script>
+  const d = new Date();
+  const opts = { weekday: "long", day: "numeric", month: "long" };
+  const str = d.toLocaleDateString("pt-BR", opts);
+  document.getElementById("footer-date").textContent =
+    str.charAt(0).toUpperCase() + str.slice(1);
+</script>
+
+</body>
+</html>
